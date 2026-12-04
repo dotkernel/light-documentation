@@ -6,7 +6,7 @@ How to register a new route, wire it into the navigation, and create the Twig te
 
 ## Register the page route
 
-Open `config/autoload/local.php` and locate the **routes** key.
+Open `src/Page/src/ConfigProvider.php` and locate the `getRoutes()` method.
 Under the **page** key you will find an associative array with a couple of already existing routes.
 You create a new route by appending a new line to that array:
 
@@ -92,7 +92,7 @@ The url for the new page in this example is `/page/example-page`.
 ## FAQ
 
 **Q: Where do I register a new page's route?**
-A: In `config/autoload/local.php`, under the `routes` -> `page` key.
+A: In `src/Page/src/ConfigProvider.php`, in the `getRoutes()` method, under the `page` key.
 
 **Q: Does the route key have to match the template filename?**
 A: No — the array key is the page slug used in the URL, the array value is the template name; they can differ.
