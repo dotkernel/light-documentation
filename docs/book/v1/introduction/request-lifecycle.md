@@ -65,10 +65,15 @@ FastRoute matches the URL and method against registered routes.
 ### 6. Handler Invocation
 
 Extract the matched route name from the request and pass it to the renderer.
+If no route matched, the handler throws a `RuntimeException`.
 
 ```php
-$template = $request->getAttribute(RouteResult::class)->getMatchedRouteName();
-// $template = 'page::about';
+$routeResult = $request->getAttribute(RouteResult::class);
+$routeName   = $routeResult instanceof RouteResult ? $routeResult->getMatchedRouteName() : false;
+if ($routeName === false || $routeName === '') {
+    throw new RuntimeException('The page handler needs a matched route. Route the request before dispatch.');
+}
+// $routeName = 'page::about';
 ```
 
 ### 7. Custom Logic Execution in Handler

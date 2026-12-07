@@ -21,12 +21,13 @@ For production, we highly recommend a *nix based system.
 
 You need to convert the provided Apache related `.htaccess` file into Nginx configuration instructions.
 
-## PHP: 8.3, 8.4 or 8.5
+## PHP: 8.3, 8.4, 8.5 or 8.6
 
 Both mod_php and FCGI (FPM) are supported.
 
-> These are the versions declared by `composer.json` in Dotkernel Light 1.5.0.
-> PHP 8.5 was added in release 1.4.0 and PHP 8.2 was dropped in release 1.5.0, so stay on 1.4.x if you are pinned to PHP 8.2.
+> These are the versions declared by `composer.json` in Dotkernel Light 1.6.0.
+> PHP 8.5 was added in release 1.4.0, PHP 8.2 was dropped in release 1.5.0 and PHP 8.6 was added in release 1.6.0.
+> Stay on 1.4.x if you are pinned to PHP 8.2.
 
 ## Required Settings and Modules & Extensions
 
@@ -46,7 +47,7 @@ Both mod_php and FCGI (FPM) are supported.
 ## FAQ
 
 **Q: Which PHP versions does Dotkernel Light support?**
-A: PHP 8.3, 8.4 or 8.5, as declared by `composer.json`.
+A: PHP 8.3, 8.4, 8.5 or 8.6, as declared by `composer.json`.
 
 **Q: Is Nginx supported out of the box?**
 A: No — the repository ships an Apache `.htaccess` file, which must be converted into Nginx configuration instructions manually.

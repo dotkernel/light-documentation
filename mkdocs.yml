@@ -29,6 +29,7 @@ nav:
           - "Assets and the Vite build": v1/how-tos/manage-assets.md
       - Upgrading:
           - "Upgrading from 1.0 to 1.5": v1/upgrading/UPGRADE-1.5.md
+          - "Upgrading from 1.5 to 1.6": v1/upgrading/UPGRADE-1.6.md
 site_name: light
 site_description: "Dotkernel Light"
 repo_url: "https://github.com/dotkernel/light"

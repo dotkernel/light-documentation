@@ -24,6 +24,8 @@ sudo chmod -R 775 data log
 
 You should see the `Dotkernel Light` welcome page.
 
+`composer install` and `composer update` clear the configuration cache automatically, since release 1.6.0.
+
 > If you are getting exceptions or errors regarding some missing services, try running the following command:
 
 ```shell
