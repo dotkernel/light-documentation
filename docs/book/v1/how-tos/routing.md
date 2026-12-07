@@ -13,25 +13,16 @@ In our current implementation we are using request handlers instead of controlle
 ### Declaration of the routes and modules
 
 Currently, our structure uses modules, routes and template names.
-Those are declared in `src/Page/src/ConfigProvider.php`, in the `getRoutes()` method:
+Those are being declared in the file `config/autoload/local.php` in the following way:
 
 ```php
-    public function getRoutes(): array
-    {
-        return [
-            'page' => [
-                'about'      => 'about',
-                'who-we-are' => 'who-we-are',
-            ],
-        ];
-    }
+    'routes'      => [
+        'page' => [
+            'about'      => 'about',
+            'who-we-are' => 'who-we-are',
+        ],
+    ],
 ```
-
-The `ConfigProvider` returns this array under the `routes` configuration key.
-You can also add routes under the `routes` key of `config/autoload/local.php`.
-The configuration aggregator merges both arrays.
-
-> Before release 1.6.0, the page routes were declared only in `config/autoload/local.php`.
 
 In this case `page` represents the module and `'about' => 'about'` represents the page slug and its assigned `.twig` template.
 To clarify, this creates a route called `page::about` in the `page` module, it loads the template file `src/Page/templates/page/about.html.twig` and can be accessed at `/page/about`.
@@ -65,7 +56,7 @@ Each module registers its routes in a `RoutesDelegator.php` file, and the two mo
 ## FAQ
 
 **Q: Where are page routes declared?**
-A: In `src/Page/src/ConfigProvider.php`, in the `getRoutes()` method. The `routes` key in `config/autoload/local.php` can add more routes.
+A: In `config/autoload/local.php`, under the `routes` key.
 
 **Q: What separates the route prefix from the template name in a route name?**
 A: A double colon — `url('page::about')` resolves, while `url('page.about')` throws.

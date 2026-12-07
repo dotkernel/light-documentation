@@ -16,7 +16,6 @@ The table lists each change that can affect a project, what you notice, and what
 | PHP 8.6 support added | None | None |
 | `dotkernel/dot-log`, `laminas/laminas-diactoros` and `laminas/laminas-servicemanager` are direct requirements | None, Composer installed them before | Copy the three lines into your `composer.json` |
 | The `dotkernel/dot-errorhandler` range is `^5.1.0 \|\| ^6.0.0`, and `composer update` selects 6 | `InvalidArgumentException` from `LogErrorHandlerFactory`, only with your own error handler code or config | Follow the `dot-errorhandler` v6 upgrade guide, or require `^5.1` |
-| The page routes moved to `Light\Page\ConfigProvider` | A route that you removed from `local.php` comes back | Remove it from `getRoutes()` in your copy |
 | Composer clears the configuration cache after install and update | None | Copy the two scripts into your `composer.json` |
 | `ServerProvider` masks session and authorization values in the error log | Masked values in new log lines | Add your own cookie names to `sensitiveParameters` |
 | `GetPageViewHandler` throws a `RuntimeException` when no route matched | None in the default pipeline | None |
@@ -58,14 +57,6 @@ Add the configuration cache to the Composer hooks:
 A configuration cache from before an update can point to classes that no longer exist.
 Then the application stops with errors about missing classes or services.
 
-#### Page routes
-
-The page routes moved from `config/autoload/local.php.dist` to the `getRoutes()` method of `src/Page/src/ConfigProvider.php`.
-Copy the method and the `routes` key of `__invoke()` from the skeleton.
-
-The routes in your existing `config/autoload/local.php` still work, because the configuration aggregator merges both arrays.
-You can remove the `routes` key from `local.php` after the move.
-
 #### Error log masking
 
 `config/autoload/error-handling.global.php` now configures a processor for each extra provider.
@@ -80,7 +71,7 @@ Then add the lower-case names of your own session or authentication cookies to `
 #### Tests and tooling
 
 - The tests use real `Route` and `RouteResult` objects, because these classes are `final` in `mezzio/mezzio-router` 4.
-- New tests cover the App module, the factories and the page routes.
+- New tests cover the App module and the factories.
 - `phpunit.xml` fails on deprecations, notices, warnings and risky tests, and no longer stops at the first error.
 - The Qodana workflow runs on PHP 8.6, and the PHPStan job has the id `phpstan`.
 
