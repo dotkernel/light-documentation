@@ -41,7 +41,7 @@ These files sit at the root of the repository:
 This folder contents are
 
 * `clear-config-cache.php` - Removes the config cache file `data/cache/config-cache.php`; also available as `composer clear-config-cache`
-* `composer-post-install-script.php` - Runs automatically on Composer's `post-update-cmd` hook, and copies the distributed local configuration template in `config/autoload/` into place unless that file already exists
+* `composer-post-install-script.php` - Runs automatically on Composer's `post-update-cmd` hook, and copies the distributed local configuration template in `config/autoload/` into place unless that file already exists. After it, the same hook and the `post-install-cmd` hook clear the configuration cache
 
 ## `config` folder
 
@@ -61,7 +61,7 @@ This folder contains all service-related local and global config files:
 * `dependencies.global.php` - Config file to set global dependencies that should be accessible by all modules
 * `development.local.php.dist` - Gets symlinked as `development.local.php` when enabling development mode; activates error handlers
 * `error-handling.global.php` - Configures and activates error logs
-* `local.php.dist` - Local config file where you can overwrite application name and URL
+* `local.php.dist` - Local config file where you set the application URL
 * `mezzio.global.php` - Mezzio core config file
 * `templates.global.php` - mezzio/mezzio-twigrenderer config file
 

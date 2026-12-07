@@ -209,10 +209,10 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#overview" role="button" aria-expanded="false" aria-controls="overview">
+    <a data-bs-toggle="collapse" href="#overview" role="button" class="" aria-expanded="true" aria-controls="overview">
         <span class="subnavigation__headline">Overview</span>
     </a>
-    <ul class="subnavigation__list collapse" id="overview">
+    <ul class="subnavigation__list collapse show" id="overview">
         
         
 <li class="subnavigation__list-item ">
@@ -271,7 +271,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#installation" role="button" aria-expanded="false" aria-controls="installation">
+    <a data-bs-toggle="collapse" href="#installation" role="button" class="collapsed" aria-expanded="false" aria-controls="installation">
         <span class="subnavigation__headline">Installation</span>
     </a>
     <ul class="subnavigation__list collapse" id="installation">
@@ -327,7 +327,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#how-to" role="button" aria-expanded="false" aria-controls="how-to">
+    <a data-bs-toggle="collapse" href="#how-to" role="button" class="collapsed" aria-expanded="false" aria-controls="how-to">
         <span class="subnavigation__headline">How to</span>
     </a>
     <ul class="subnavigation__list collapse" id="how-to">
@@ -395,7 +395,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#upgrading" role="button" aria-expanded="false" aria-controls="upgrading">
+    <a data-bs-toggle="collapse" href="#upgrading" role="button" class="collapsed" aria-expanded="false" aria-controls="upgrading">
         <span class="subnavigation__headline">Upgrading</span>
     </a>
     <ul class="subnavigation__list collapse" id="upgrading">
@@ -403,6 +403,12 @@
         
 <li class="subnavigation__list-item ">
     <a href="../../upgrading/UPGRADE-1.5/" class="subnavigation__link">Upgrading from 1.0 to 1.5</a>
+</li>
+
+        
+        
+<li class="subnavigation__list-item ">
+    <a href="../../upgrading/UPGRADE-1.6/" class="subnavigation__link">Upgrading from 1.5 to 1.6</a>
 </li>
 
         
@@ -532,7 +538,7 @@
 <p>This folder contents are</p>
 <ul>
 <li><code>clear-config-cache.php</code> - Removes the config cache file <code>data/cache/config-cache.php</code>; also available as <code>composer clear-config-cache</code></li>
-<li><code>composer-post-install-script.php</code> - Runs automatically on Composer's <code>post-update-cmd</code> hook, and copies the distributed local configuration template in <code>config/autoload/</code> into place unless that file already exists</li>
+<li><code>composer-post-install-script.php</code> - Runs automatically on Composer's <code>post-update-cmd</code> hook, and copies the distributed local configuration template in <code>config/autoload/</code> into place unless that file already exists. After it, the same hook and the <code>post-install-cmd</code> hook clear the configuration cache</li>
 </ul>
 <h2 id="config-folder"><code>config</code> folder</h2>
 <p>This folder contains all application-related config files:</p>
@@ -550,7 +556,7 @@
 <li><code>dependencies.global.php</code> - Config file to set global dependencies that should be accessible by all modules</li>
 <li><code>development.local.php.dist</code> - Gets symlinked as <code>development.local.php</code> when enabling development mode; activates error handlers</li>
 <li><code>error-handling.global.php</code> - Configures and activates error logs</li>
-<li><code>local.php.dist</code> - Local config file where you can overwrite application name and URL</li>
+<li><code>local.php.dist</code> - Local config file where you set the application URL</li>
 <li><code>mezzio.global.php</code> - Mezzio core config file</li>
 <li><code>templates.global.php</code> - mezzio/mezzio-twigrenderer config file</li>
 </ul>
@@ -740,8 +746,8 @@ A: The source is <code>src/App/assets/</code> (js, scss, fonts, images); Vite bu
     </div>
 
     <div class="dk-home-footer__bottom">
-        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel" width="112" height="21" style="opacity:.75" />
-        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine &mdash; for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
         <div class="flex-grow-1"></div>
         <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
     </div>
@@ -751,14 +757,6 @@ A: The source is <code>src/App/assets/</code> (js, scss, fonts, images); Vite bu
             let base_url = '../../..',
                 project  = "light",
                 siteName = 'light';
-
-                document.addEventListener("DOMContentLoaded", function() {
-                    document.querySelectorAll('.subnavigation__link').forEach(function(link) {
-                        if (link.getAttribute('href') === './') {
-                            link.parentNode.parentNode.classList.add('show');
-                        }
-                    });
-                });
         </script>
         
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">

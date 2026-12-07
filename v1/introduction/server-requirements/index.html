@@ -209,10 +209,10 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#overview" role="button" aria-expanded="false" aria-controls="overview">
+    <a data-bs-toggle="collapse" href="#overview" role="button" class="" aria-expanded="true" aria-controls="overview">
         <span class="subnavigation__headline">Overview</span>
     </a>
-    <ul class="subnavigation__list collapse" id="overview">
+    <ul class="subnavigation__list collapse show" id="overview">
         
         
 <li class="subnavigation__list-item ">
@@ -271,7 +271,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#installation" role="button" aria-expanded="false" aria-controls="installation">
+    <a data-bs-toggle="collapse" href="#installation" role="button" class="collapsed" aria-expanded="false" aria-controls="installation">
         <span class="subnavigation__headline">Installation</span>
     </a>
     <ul class="subnavigation__list collapse" id="installation">
@@ -327,7 +327,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#how-to" role="button" aria-expanded="false" aria-controls="how-to">
+    <a data-bs-toggle="collapse" href="#how-to" role="button" class="collapsed" aria-expanded="false" aria-controls="how-to">
         <span class="subnavigation__headline">How to</span>
     </a>
     <ul class="subnavigation__list collapse" id="how-to">
@@ -395,7 +395,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#upgrading" role="button" aria-expanded="false" aria-controls="upgrading">
+    <a data-bs-toggle="collapse" href="#upgrading" role="button" class="collapsed" aria-expanded="false" aria-controls="upgrading">
         <span class="subnavigation__headline">Upgrading</span>
     </a>
     <ul class="subnavigation__list collapse" id="upgrading">
@@ -403,6 +403,12 @@
         
 <li class="subnavigation__list-item ">
     <a href="../../upgrading/UPGRADE-1.5/" class="subnavigation__link">Upgrading from 1.0 to 1.5</a>
+</li>
+
+        
+        
+<li class="subnavigation__list-item ">
+    <a href="../../upgrading/UPGRADE-1.6/" class="subnavigation__link">Upgrading from 1.5 to 1.6</a>
 </li>
 
         
@@ -515,11 +521,12 @@
 </blockquote>
 <h3 id="nginx">Nginx</h3>
 <p>You need to convert the provided Apache related <code>.htaccess</code> file into Nginx configuration instructions.</p>
-<h2 id="php-83-84-or-85">PHP: 8.3, 8.4 or 8.5</h2>
+<h2 id="php-83-84-85-or-86">PHP: 8.3, 8.4, 8.5 or 8.6</h2>
 <p>Both mod_php and FCGI (FPM) are supported.</p>
 <blockquote>
-<p>These are the versions declared by <code>composer.json</code> in Dotkernel Light 1.5.0.
-PHP 8.5 was added in release 1.4.0 and PHP 8.2 was dropped in release 1.5.0, so stay on 1.4.x if you are pinned to PHP 8.2.</p>
+<p>These are the versions declared by <code>composer.json</code> in Dotkernel Light 1.6.0.
+PHP 8.5 was added in release 1.4.0, PHP 8.2 was dropped in release 1.5.0 and PHP 8.6 was added in release 1.6.0.
+Stay on 1.4.x if you are pinned to PHP 8.2.</p>
 </blockquote>
 <h2 id="required-settings-and-modules-extensions">Required Settings and Modules &amp; Extensions</h2>
 <ul>
@@ -538,7 +545,7 @@ PHP 8.5 was added in release 1.4.0 and PHP 8.2 was dropped in release 1.5.0, so 
 </ul>
 <h2 id="faq">FAQ</h2>
 <p><strong>Q: Which PHP versions does Dotkernel Light support?</strong>
-A: PHP 8.3, 8.4 or 8.5, as declared by <code>composer.json</code>.</p>
+A: PHP 8.3, 8.4, 8.5 or 8.6, as declared by <code>composer.json</code>.</p>
 <p><strong>Q: Is Nginx supported out of the box?</strong>
 A: No — the repository ships an Apache <code>.htaccess</code> file, which must be converted into Nginx configuration instructions manually.</p>
 
@@ -599,7 +606,7 @@ A: No — the repository ships an Apache <code>.htaccess</code> file, which must
                 </li>
             
                 <li class="toc__entry">
-                    <a href="#php-83-84-or-85" class="toc__link nav-link">PHP: 8.3, 8.4 or 8.5</a>
+                    <a href="#php-83-84-85-or-86" class="toc__link nav-link">PHP: 8.3, 8.4, 8.5 or 8.6</a>
                 </li>
             
                 <li class="toc__entry">
@@ -657,8 +664,8 @@ A: No — the repository ships an Apache <code>.htaccess</code> file, which must
     </div>
 
     <div class="dk-home-footer__bottom">
-        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel" width="112" height="21" style="opacity:.75" />
-        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine &mdash; for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
         <div class="flex-grow-1"></div>
         <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
     </div>
@@ -668,14 +675,6 @@ A: No — the repository ships an Apache <code>.htaccess</code> file, which must
             let base_url = '../../..',
                 project  = "light",
                 siteName = 'light';
-
-                document.addEventListener("DOMContentLoaded", function() {
-                    document.querySelectorAll('.subnavigation__link').forEach(function(link) {
-                        if (link.getAttribute('href') === './') {
-                            link.parentNode.parentNode.classList.add('show');
-                        }
-                    });
-                });
         </script>
         
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">

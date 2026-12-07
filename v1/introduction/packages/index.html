@@ -209,10 +209,10 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#overview" role="button" aria-expanded="false" aria-controls="overview">
+    <a data-bs-toggle="collapse" href="#overview" role="button" class="" aria-expanded="true" aria-controls="overview">
         <span class="subnavigation__headline">Overview</span>
     </a>
-    <ul class="subnavigation__list collapse" id="overview">
+    <ul class="subnavigation__list collapse show" id="overview">
         
         
 <li class="subnavigation__list-item ">
@@ -271,7 +271,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#installation" role="button" aria-expanded="false" aria-controls="installation">
+    <a data-bs-toggle="collapse" href="#installation" role="button" class="collapsed" aria-expanded="false" aria-controls="installation">
         <span class="subnavigation__headline">Installation</span>
     </a>
     <ul class="subnavigation__list collapse" id="installation">
@@ -327,7 +327,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#how-to" role="button" aria-expanded="false" aria-controls="how-to">
+    <a data-bs-toggle="collapse" href="#how-to" role="button" class="collapsed" aria-expanded="false" aria-controls="how-to">
         <span class="subnavigation__headline">How to</span>
     </a>
     <ul class="subnavigation__list collapse" id="how-to">
@@ -395,7 +395,7 @@
 
 
 <li class="subnavigation__list-item">
-    <a data-bs-toggle="collapse" href="#upgrading" role="button" aria-expanded="false" aria-controls="upgrading">
+    <a data-bs-toggle="collapse" href="#upgrading" role="button" class="collapsed" aria-expanded="false" aria-controls="upgrading">
         <span class="subnavigation__headline">Upgrading</span>
     </a>
     <ul class="subnavigation__list collapse" id="upgrading">
@@ -403,6 +403,12 @@
         
 <li class="subnavigation__list-item ">
     <a href="../../upgrading/UPGRADE-1.5/" class="subnavigation__link">Upgrading from 1.0 to 1.5</a>
+</li>
+
+        
+        
+<li class="subnavigation__list-item ">
+    <a href="../../upgrading/UPGRADE-1.6/" class="subnavigation__link">Upgrading from 1.5 to 1.6</a>
 </li>
 
         
@@ -501,19 +507,22 @@
 
     <h1 id="packages">Packages</h1>
 <h2 id="summary">Summary</h2>
-<p>The six direct Composer dependencies Dotkernel Light installs, and what each one does.</p>
+<p>The nine direct Composer dependencies Dotkernel Light installs, and what each one does.</p>
 <h2 id="details">Details</h2>
 <ul>
 <li><code>dotkernel/dot-errorhandler</code> - Logging Error Handler for Middleware Applications</li>
+<li><code>dotkernel/dot-log</code> - PSR-3 logger that writes the error log</li>
 <li><code>laminas/laminas-component-installer</code> - Composer plugin for injecting modules and configuration providers into application configuration</li>
 <li><code>laminas/laminas-config-aggregator</code> - Lightweight library for collecting and merging configuration from different sources</li>
+<li><code>laminas/laminas-diactoros</code> - PSR-7 HTTP message and PSR-17 HTTP factory implementation</li>
+<li><code>laminas/laminas-servicemanager</code> - PSR-11 dependency injection container</li>
 <li><code>mezzio/mezzio</code> - PSR-15 Middleware Microframework</li>
 <li><code>mezzio/mezzio-fastroute</code> - FastRoute integration for Mezzio</li>
 <li><code>mezzio/mezzio-twigrenderer</code> - Twig integration for Mezzio</li>
 </ul>
 <h2 id="faq">FAQ</h2>
 <p><strong>Q: How many direct dependencies does Dotkernel Light have?</strong>
-A: Six, listed above — the same six declared under <code>require</code> in <code>composer.json</code>.</p>
+A: Nine, listed above — the same nine declared under <code>require</code> in <code>composer.json</code>.</p>
 <p><strong>Q: Which package handles routing?</strong>
 A: <code>mezzio/mezzio-fastroute</code>, FastRoute's integration for Mezzio.</p>
 <p><strong>Q: Which package renders the Twig templates?</strong>
@@ -618,8 +627,8 @@ A: <code>mezzio/mezzio-twigrenderer</code>.</p>
     </div>
 
     <div class="dk-home-footer__bottom">
-        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel" width="112" height="21" style="opacity:.75" />
-        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine &mdash; for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
         <div class="flex-grow-1"></div>
         <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
     </div>
@@ -629,14 +638,6 @@ A: <code>mezzio/mezzio-twigrenderer</code>.</p>
             let base_url = '../../..',
                 project  = "light",
                 siteName = 'light';
-
-                document.addEventListener("DOMContentLoaded", function() {
-                    document.querySelectorAll('.subnavigation__link').forEach(function(link) {
-                        if (link.getAttribute('href') === './') {
-                            link.parentNode.parentNode.classList.add('show');
-                        }
-                    });
-                });
         </script>
         
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">

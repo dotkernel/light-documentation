@@ -10,8 +10,7 @@ Assets are the static files used by your content: images, fonts, JavaScript, and
 [Vite](https://vite.dev/) compiles and copies them from `src/App/assets` into the `public` folder, which is the only folder the web server serves.
 
 > Prerequisite software: Node.js.
-> `package.json` declares `"engines": { "node": "^20.19.0 || >=22.12.0" }`, so you need Node 20.19 or later on the 20.x line, or Node 22.12 or later.
-> Earlier 20.x releases satisfy "Node 20" and still fail the install.
+> `package.json` declares `"engines": { "node": ">=22.12.0" }`, so you need Node 22.12 or later.
 
 We use Vite:
 
