@@ -14,6 +14,7 @@ The table lists each change that can affect a project, what you notice, and what
 | Change | Symptom | Fix |
 | --- | --- | --- |
 | PHP 8.6 support added | None | None |
+| Node.js 20 support removed, and `package.json` requires Node.js `>=22.12.0` | `npm install` on Node.js 20 shows an `EBADENGINE` warning, and the asset build can fail | Use Node.js 22.12 or later, and copy the `engines` entry into your `package.json` |
 | `dotkernel/dot-log`, `laminas/laminas-diactoros` and `laminas/laminas-servicemanager` are direct requirements | None, Composer installed them before | Copy the three lines into your `composer.json` |
 | The `dotkernel/dot-errorhandler` range is `^5.1.0 \|\| ^6.0.0`, and `composer update` selects 6 | `InvalidArgumentException` from `LogErrorHandlerFactory`, only with your own error handler code or config | Follow the `dot-errorhandler` v6 upgrade guide, or require `^5.1` |
 | Composer clears the configuration cache after install and update | None | Copy the two scripts into your `composer.json` |
@@ -57,6 +58,20 @@ Add the configuration cache to the Composer hooks:
 A configuration cache from before an update can point to classes that no longer exist.
 Then the application stops with errors about missing classes or services.
 
+#### Node.js version
+
+Change the `engines` entry of your `package.json`:
+
+```json
+"engines": {
+    "node": ">=22.12.0"
+},
+```
+
+Release 1.5.0 accepted Node.js `^20.19.0 || >=22.12.0`.
+The asset build workflow now runs on Node.js 22, 24 and 26.
+If you build the assets on Node.js 20, change to Node.js 22.12 or later first.
+
 #### Error log masking
 
 `config/autoload/error-handling.global.php` now configures a processor for each extra provider.
@@ -80,6 +95,11 @@ Then add the lower-case names of your own session or authentication cookies to `
 ### Which PHP versions does 1.6 support?
 
 PHP 8.3, 8.4, 8.5 and 8.6.
+
+### Which Node.js versions does 1.6 support?
+
+Node.js 22.12 or later.
+The asset build workflow tests Node.js 22, 24 and 26.
 
 ### Must I upgrade to dot-errorhandler 6?
 
