@@ -537,9 +537,14 @@ Apply the changes to your own project by comparing it with the skeleton at tag <
 <td>Copy the three lines into your <code>composer.json</code></td>
 </tr>
 <tr>
-<td>The <code>dotkernel/dot-errorhandler</code> range is <code>^5.1.0 || ^6.0.0</code>, and <code>composer update</code> selects 6</td>
+<td><code>dotkernel/dot-errorhandler</code> and <code>dotkernel/dot-log</code> require version 6</td>
+<td><code>ServiceNotFoundException</code>: <code>Unable to resolve service "dot-log.default_logger"</code></td>
+<td>Register the logger service in <code>config/autoload/error-handling.global.php</code></td>
+</tr>
+<tr>
+<td><code>dotkernel/dot-errorhandler</code> 6 changes its configuration</td>
 <td><code>InvalidArgumentException</code> from <code>LogErrorHandlerFactory</code>, only with your own error handler code or config</td>
-<td>Follow the <code>dot-errorhandler</code> v6 upgrade guide, or require <code>^5.1</code></td>
+<td>Follow the <code>dot-errorhandler</code> v6 upgrade guide</td>
 </tr>
 <tr>
 <td>Composer clears the configuration cache after install and update</td>
@@ -562,14 +567,32 @@ Apply the changes to your own project by comparing it with the skeleton at tag <
 <h4 id="composer-requirements">Composer requirements</h4>
 <p>Change the <code>require</code> section of your <code>composer.json</code>:</p>
 <pre class="highlight"><code class="language-json">"php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
-"dotkernel/dot-log": "^5.4.0 || ^6.0.0",
-"dotkernel/dot-errorhandler": "^5.1.0 || ^6.0.0",
+"dotkernel/dot-log": "^6.0.0",
+"dotkernel/dot-errorhandler": "^6.0.0",
 "laminas/laminas-diactoros": "^3.10.0",
 "laminas/laminas-servicemanager": "^4.6.0",</code></pre>
 <p><code>dot-errorhandler</code> 6 no longer installs <code>dot-log</code> and <code>laminas-diactoros</code>.
 Without the two lines, Composer stops with an error about <code>psr/http-message-implementation</code>, or the application stops with <code>Class "Dot\Log\..." not found</code>.</p>
-<p>If you changed the error handler, read the <code>dot-errorhandler</code> v6 upgrade guide before you run <code>composer update</code>.
-To stay on version 5, require <code>"dotkernel/dot-errorhandler": "^5.1.0"</code>.</p>
+<p>If you changed the error handler, read the <code>dot-errorhandler</code> v6 upgrade guide before you run <code>composer update</code>.</p>
+<h4 id="logger-service">Logger service</h4>
+<p><code>dot-log</code> 6 no longer has <code>LoggerAbstractServiceFactory</code>, and its <code>ConfigProvider</code> registers no services.
+Register a <code>Dot\Log\Factory\LoggerFactory</code> entry for each <code>dot-log.&lt;name&gt;</code> logger that you use.
+Add this to <code>config/autoload/error-handling.global.php</code>:</p>
+<pre class="highlight"><code class="language-php">use Dot\Log\Factory\LoggerFactory;
+
+return [
+    'dependencies'     =&gt; [
+        'factories' =&gt; [
+            'dot-log.default_logger' =&gt; LoggerFactory::class,
+        ],
+    ],
+    // 'dot-errorhandler' and 'dot_log' stay the same
+];</code></pre>
+<p><code>LoggerFactory</code> reads the logger config from <code>dot_log.loggers.&lt;name&gt;</code>, so the <code>dot_log</code> key stays the same.
+Do not use <code>Dot\Log\LoggerServiceFactory</code> for this service.
+That factory reads the <code>log</code> config key, so the logger has no writers and the error log stays empty.</p>
+<p>Without the entry, each request stops with <code>Unable to resolve service "dot-log.default_logger" to a factory</code>.
+Run <code>composer clear-config-cache</code> after the change.</p>
 <h4 id="composer-scripts">Composer scripts</h4>
 <p>Add the configuration cache to the Composer hooks:</p>
 <pre class="highlight"><code class="language-json">"post-update-cmd": [
@@ -610,8 +633,11 @@ Then add the lower-case names of your own session or authentication cookies to <
 <p>Node.js 22.12 or later.
 The asset build workflow tests Node.js 22, 24 and 26.</p>
 <h3 id="must-i-upgrade-to-dot-errorhandler-6">Must I upgrade to dot-errorhandler 6?</h3>
-<p>No.
-Light 1.6 works with <code>dot-errorhandler</code> 5.1 and 6.</p>
+<p>Yes.
+Light 1.6 requires <code>dot-errorhandler</code> 6 and <code>dot-log</code> 6.</p>
+<h3 id="why-does-the-application-stop-with-unable-to-resolve-service-dot-logdefault_logger">Why does the application stop with <code>Unable to resolve service "dot-log.default_logger"</code>?</h3>
+<p><code>dot-log</code> 6 does not create logger services automatically.
+Register the logger service as shown in <a href="#logger-service">Logger service</a>.</p>
 <h3 id="why-do-my-own-tests-fail-with-classisfinalexception">Why do my own tests fail with <code>ClassIsFinalException</code>?</h3>
 <p><code>mezzio/mezzio-router</code> 4 declares <code>Route</code> and <code>RouteResult</code> as <code>final</code>, so PHPUnit cannot make doubles of them.
 Create real objects, for example <code>RouteResult::fromRoute(new Route(...))</code>.</p>
