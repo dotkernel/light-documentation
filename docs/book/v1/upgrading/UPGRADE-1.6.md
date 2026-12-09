@@ -16,7 +16,8 @@ The table lists each change that can affect a project, what you notice, and what
 | PHP 8.6 support added | None | None |
 | Node.js 20 support removed, and `package.json` requires Node.js `>=22.12.0` | `npm install` on Node.js 20 shows an `EBADENGINE` warning, and the asset build can fail | Use Node.js 22.12 or later, and copy the `engines` entry into your `package.json` |
 | `dotkernel/dot-log`, `laminas/laminas-diactoros` and `laminas/laminas-servicemanager` are direct requirements | None, Composer installed them before | Copy the three lines into your `composer.json` |
-| The `dotkernel/dot-errorhandler` range is `^5.1.0 \|\| ^6.0.0`, and `composer update` selects 6 | `InvalidArgumentException` from `LogErrorHandlerFactory`, only with your own error handler code or config | Follow the `dot-errorhandler` v6 upgrade guide, or require `^5.1` |
+| `dotkernel/dot-errorhandler` and `dotkernel/dot-log` require version 6 | `ServiceNotFoundException`: `Unable to resolve service "dot-log.default_logger"` | Register the logger service in `config/autoload/error-handling.global.php` |
+| `dotkernel/dot-errorhandler` 6 changes its configuration | `InvalidArgumentException` from `LogErrorHandlerFactory`, only with your own error handler code or config | Follow the `dot-errorhandler` v6 upgrade guide |
 | Composer clears the configuration cache after install and update | None | Copy the two scripts into your `composer.json` |
 | `ServerProvider` masks session and authorization values in the error log | Masked values in new log lines | Add your own cookie names to `sensitiveParameters` |
 | `GetPageViewHandler` throws a `RuntimeException` when no route matched | None in the default pipeline | None |
@@ -29,8 +30,8 @@ Change the `require` section of your `composer.json`:
 
 ```json
 "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
-"dotkernel/dot-log": "^5.4.0 || ^6.0.0",
-"dotkernel/dot-errorhandler": "^5.1.0 || ^6.0.0",
+"dotkernel/dot-log": "^6.0.0",
+"dotkernel/dot-errorhandler": "^6.0.0",
 "laminas/laminas-diactoros": "^3.10.0",
 "laminas/laminas-servicemanager": "^4.6.0",
 ```
@@ -39,7 +40,32 @@ Change the `require` section of your `composer.json`:
 Without the two lines, Composer stops with an error about `psr/http-message-implementation`, or the application stops with `Class "Dot\Log\..." not found`.
 
 If you changed the error handler, read the `dot-errorhandler` v6 upgrade guide before you run `composer update`.
-To stay on version 5, require `"dotkernel/dot-errorhandler": "^5.1.0"`.
+
+#### Logger service
+
+`dot-log` 6 no longer has `LoggerAbstractServiceFactory`, and its `ConfigProvider` registers no services.
+Register a `Dot\Log\Factory\LoggerFactory` entry for each `dot-log.<name>` logger that you use.
+Add this to `config/autoload/error-handling.global.php`:
+
+```php
+use Dot\Log\Factory\LoggerFactory;
+
+return [
+    'dependencies'     => [
+        'factories' => [
+            'dot-log.default_logger' => LoggerFactory::class,
+        ],
+    ],
+    // 'dot-errorhandler' and 'dot_log' stay the same
+];
+```
+
+`LoggerFactory` reads the logger config from `dot_log.loggers.<name>`, so the `dot_log` key stays the same.
+Do not use `Dot\Log\LoggerServiceFactory` for this service.
+That factory reads the `log` config key, so the logger has no writers and the error log stays empty.
+
+Without the entry, each request stops with `Unable to resolve service "dot-log.default_logger" to a factory`.
+Run `composer clear-config-cache` after the change.
 
 #### Composer scripts
 
@@ -103,8 +129,13 @@ The asset build workflow tests Node.js 22, 24 and 26.
 
 ### Must I upgrade to dot-errorhandler 6?
 
-No.
-Light 1.6 works with `dot-errorhandler` 5.1 and 6.
+Yes.
+Light 1.6 requires `dot-errorhandler` 6 and `dot-log` 6.
+
+### Why does the application stop with `Unable to resolve service "dot-log.default_logger"`?
+
+`dot-log` 6 does not create logger services automatically.
+Register the logger service as shown in [Logger service](#logger-service).
 
 ### Why do my own tests fail with `ClassIsFinalException`?
 

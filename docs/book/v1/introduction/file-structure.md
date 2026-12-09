@@ -60,7 +60,7 @@ This folder contains all service-related local and global config files:
 * `app.global.php` - Configures basic app variables
 * `dependencies.global.php` - Config file to set global dependencies that should be accessible by all modules
 * `development.local.php.dist` - Gets symlinked as `development.local.php` when enabling development mode; activates error handlers
-* `error-handling.global.php` - Configures and activates error logs
+* `error-handling.global.php` - Configures and activates error logs, and registers the `dot-log.default_logger` service
 * `local.php.dist` - Local config file where you set the application URL
 * `mezzio.global.php` - Mezzio core config file
 * `templates.global.php` - mezzio/mezzio-twigrenderer config file
